@@ -4,28 +4,41 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#2563eb",
-        secondary: "#4f46e5",
-        accent: "#8b5cf6",
+        sapphire: {
+          deep: "#0B193D",
+          DEFAULT: "#13285A",
+          mid: "#1A3470",
+          light: "#26468F",
+        },
+        pearl: {
+          DEFAULT: "#ECE6DC",
+          muted: "#C8C2B8",
+          dim: "#9CA7C4",
+        },
+        ember: {
+          DEFAULT: "#FF5A12",
+          light: "#FF7D42",
+          dark: "#D94607",
+        },
       },
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"],
-      },
-      animation: {
-        gradient: "gradient 8s linear infinite",
-      },
-      keyframes: {
-        gradient: {
-          "0%, 100%": {
-            "background-size": "200% 200%",
-            "background-position": "left center",
-          },
-          "50%": {
-            "background-size": "200% 200%",
-            "background-position": "right center",
-          },
-        },
+        sans: [
+          "Plus Jakarta Sans Variable",
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          "sans-serif",
+        ],
+        mono: [
+          "JetBrains Mono Variable",
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "Monaco",
+          "Consolas",
+          "monospace",
+        ],
+        serif: ["Newsreader Variable", "Georgia", "Times New Roman", "serif"],
       },
     },
   },

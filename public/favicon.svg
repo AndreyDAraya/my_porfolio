@@ -1,11 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 36 36">
-  <path fill="#8B5CF6" d="M18 2.0845
-    a 15.9155 15.9155 0 0 1 0 31.831
-    a 15.9155 15.9155 0 0 1 0 -31.831"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="8" fill="#13285A" />
+  <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke="#ECE6DC" stroke-opacity="0.18" />
+  <!-- Outer @ orbital path in Blanco Perla -->
+  <path
+    d="M21.8 23.6C19.9 25.0 17.6 25.7 15.2 25.5C10.1 25.1 6.3 20.9 6.5 15.7C6.7 10.4 11.0 6.4 16.3 6.5C21.5 6.6 25.5 10.5 25.5 15.6V17.4C25.5 19.3 24.3 20.6 22.6 20.6C21.0 20.6 20.0 19.5 20.0 17.7V11.8"
+    stroke="#ECE6DC"
+    stroke-width="2.35"
+    stroke-linecap="round"
+    stroke-linejoin="round"
   />
-  <path fill="white" d="M18 4.0845
-    a 13.9155 13.9155 0 0 1 0 27.831
-    a 13.9155 13.9155 0 0 1 0 -27.831"
-  />
-  <text x="12" y="24" fill="#8B5CF6" font-family="Inter, sans-serif" font-size="18" font-weight="bold">A</text>
+  <!-- Inner @ core in Naranja Brasa -->
+  <circle cx="15.7" cy="16" r="4.2" stroke="#FF5A12" stroke-width="2.4" />
 </svg>

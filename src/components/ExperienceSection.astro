@@ -1,0 +1,83 @@
+---
+import { experience } from "../data/profile";
+---
+
+<section id="experience" class="scroll-mt-24 reveal">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+    <div>
+      <p class="eyebrow mb-3">02 · Track Record</p>
+      <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-[var(--ink)]">
+        Professional <span class="font-editorial text-[var(--accent)]">experience</span>
+      </h2>
+    </div>
+    <p class="text-sm text-[var(--muted)] max-w-md">
+      10+ years shipping institutional OTC, digital banking, crypto fintech and B2B commerce across Latin America.
+    </p>
+  </div>
+
+  <ol class="border-t border-[var(--line)]">
+    {
+      experience.map((job) => (
+        <li
+          class:list={[
+            "grid md:grid-cols-12 gap-x-8 gap-y-3 py-8 border-b border-[var(--line)] transition-colors",
+            job.current && "pl-5 border-l-2 border-l-[var(--accent)] bg-[var(--accent-soft)]/35 rounded-r-xl pr-5",
+          ]}
+        >
+          <div class="md:col-span-3">
+            <p class="font-code text-xs uppercase tracking-wider tabular-nums text-[var(--muted)]">
+              {job.period}
+            </p>
+            {job.location && (
+              <p class="text-xs text-[var(--faint)] mt-1">{job.location}</p>
+            )}
+          </div>
+
+          <div class="md:col-span-9">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">
+              <h3 class="text-lg font-semibold tracking-tight text-[var(--ink)]">
+                {job.role}
+                <span class="font-normal text-[var(--muted)]">
+                  {" · "}
+                  {job.companyUrl ? (
+                    <a
+                      href={job.companyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="link-arrow"
+                    >
+                      {job.company} ↗
+                    </a>
+                  ) : (
+                    job.company
+                  )}
+                </span>
+              </h3>
+              {job.current && (
+                <span class="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-code text-[11px] font-medium text-[var(--accent)]">
+                  Current
+                </span>
+              )}
+            </div>
+
+            <p class="text-[15px] text-[var(--muted)] leading-relaxed mb-4">{job.summary}</p>
+
+            <ul class="space-y-2 mb-4">
+              {job.impact.map((point) => (
+                <li class="relative pl-4 text-[15px] text-[var(--ink)] leading-relaxed before:absolute before:left-0 before:top-[0.68em] before:h-1.5 before:w-1.5 before:bg-[var(--accent)]">
+                  {point}
+                </li>
+              ))}
+            </ul>
+
+            <div class="flex flex-wrap gap-1.5">
+              {job.stack.map((tech) => (
+                <span class="tag">{tech}</span>
+              ))}
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>

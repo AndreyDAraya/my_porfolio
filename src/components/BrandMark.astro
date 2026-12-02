@@ -1,0 +1,24 @@
+---
+interface Props {
+  size?: "sm" | "md";
+  class?: string;
+}
+
+const { size = "md", class: className = "" } = Astro.props;
+---
+
+<span
+  class:list={[
+    "inline-flex items-baseline select-none tracking-[-0.03em]",
+    size === "sm" ? "text-sm" : "text-[1.05rem]",
+    className,
+  ]}
+>
+  <span class="font-code font-bold text-[var(--accent)] mr-[1px]">@</span>
+  <span class="font-bold text-[var(--ink)]">Andrey</span>
+  <span class="font-medium text-[var(--muted)]">DAraya</span>
+  <span
+    aria-hidden="true"
+    class="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)] self-center"
+  ></span>
+</span>

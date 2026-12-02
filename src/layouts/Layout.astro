@@ -1,62 +1,486 @@
 ---
-import ParticlesBackground from "../components/ParticlesBackground.astro";
-import "@fontsource/outfit";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/newsreader/opsz-italic.css";
+import "@fontsource-variable/jetbrains-mono";
 
 interface Props {
   title: string;
+  description?: string;
 }
 
-const { title } = Astro.props;
+const {
+  title,
+  description = "Andrey Delgado Araya — Head of Software Engineering at Obsidiam, founder of MallFeed and author of ts-atlas.",
+} = Astro.props;
+
+const canonicalUrl = new URL(
+  Astro.url.pathname,
+  Astro.site ?? "https://andrey-d-araya.dev"
+);
 ---
 
 <!doctype html>
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta
-      name="description"
-      content="Andrey Delgado Araya - Senior Software Engineer & CTO. Expert in Flutter, Microservices, and AI Agents."
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        const stored = localStorage.getItem("color-scheme");
+        if (stored === "light" || stored === "dark") {
+          document
+            .querySelector('meta[name="color-scheme"]')
+            ?.setAttribute("content", stored);
+        }
+      } catch {}
+    </script>
     <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL("/og-image.png", canonicalUrl)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL("/og-image.png", canonicalUrl)} />
+
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body
-    class="text-slate-300 font-sans antialiased selection:bg-yellow-500/30 selection:text-yellow-200"
-  >
-    <ParticlesBackground />
-    <div class="relative z-10">
-      <slot />
-    </div>
+  <body class="antialiased overflow-x-hidden">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="site-atmosphere" aria-hidden="true"></div>
+    <slot />
   </body>
 </html>
 
 <style is:global>
   :root {
-    --color-gold-primary: #d4af37;
-    --color-gold-secondary: #f4e4bc;
-    --color-bg-dark: #050505;
-  }
-  html {
-    font-family: "Outfit", system-ui, sans-serif;
-    background: var(--color-bg-dark);
-    scroll-behavior: smooth;
+    color-scheme: light dark;
+
+    /* Core Palette: Zafiro Profundo (#13285A) · Blanco Perla (#ECE6DC) · Naranja Brasa (#FF5A12) */
+    --bg-light: #f5f1e8;
+    --bg-dark: #081126;
+
+    --bg-2-light: #ece6dc;
+    --bg-2-dark: #0e1d3d;
+
+    --glass-light: rgba(255, 253, 248, 0.72);
+    --glass-dark: rgba(19, 40, 90, 0.38);
+
+    --glass-edge-light: rgba(255, 255, 255, 0.85);
+    --glass-edge-dark: rgba(236, 230, 220, 0.12);
+
+    --ink-light: #13285a;
+    --ink-dark: #ece6dc;
+
+    --muted-light: #3e4f75;
+    --muted-dark: #a6b3cc;
+
+    --faint-light: #687799;
+    --faint-dark: #7182a6;
+
+    --line-light: rgba(19, 40, 90, 0.12);
+    --line-strong-light: rgba(19, 40, 90, 0.24);
+
+    --line-dark: rgba(236, 230, 220, 0.11);
+    --line-strong-dark: rgba(236, 230, 220, 0.24);
+
+    --accent-light: #e04806;
+    --accent-dark: #ff5a12;
+
+    --accent-strong-light: #b83902;
+    --accent-strong-dark: #ff7f47;
+
+    --accent-soft-light: rgba(255, 90, 18, 0.1);
+    --accent-soft-dark: rgba(255, 90, 18, 0.15);
+
+    --mesh-sapphire-light: rgba(19, 40, 90, 0.09);
+    --mesh-sapphire-dark: rgba(19, 40, 90, 0.82);
+
+    --mesh-ember-light: rgba(255, 90, 18, 0.11);
+    --mesh-ember-dark: rgba(255, 90, 18, 0.17);
+
+    --halftone-light: rgba(19, 40, 90, 0.065);
+    --halftone-dark: rgba(236, 230, 220, 0.055);
+
+    --flap-top-light: #fffdf9;
+    --flap-bot-light: #ece6dc;
+    --flap-top-dark: #152b61;
+    --flap-bot-dark: #0d1c42;
+
+    --header-light: rgba(245, 241, 232, 0.82);
+    --header-dark: rgba(8, 17, 38, 0.8);
+
+    --shadow-light: 0 22px 50px -28px rgba(19, 40, 90, 0.22);
+    --shadow-dark: 0 26px 64px -28px rgba(3, 7, 18, 0.78);
+
+    /* Fallback assignments */
+    --bg: var(--bg-light);
+    --bg-2: var(--bg-2-light);
+    --glass: var(--glass-light);
+    --glass-edge: var(--glass-edge-light);
+    --ink: var(--ink-light);
+    --muted: var(--muted-light);
+    --faint: var(--faint-light);
+    --line: var(--line-light);
+    --line-strong: var(--line-strong-light);
+    --accent: var(--accent-light);
+    --accent-strong: var(--accent-strong-light);
+    --accent-soft: var(--accent-soft-light);
+    --mesh-sapphire: var(--mesh-sapphire-light);
+    --mesh-ember: var(--mesh-ember-light);
+    --halftone: var(--halftone-light);
+    --flap-top: var(--flap-top-light);
+    --flap-bot: var(--flap-bot-light);
+    --header: var(--header-light);
+    --shadow: var(--shadow-light);
+
+    --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
   }
 
-  /* Custom Scrollbar */
-  ::-webkit-scrollbar {
-    width: 10px;
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: var(--bg-dark);
+      --bg-2: var(--bg-2-dark);
+      --glass: var(--glass-dark);
+      --glass-edge: var(--glass-edge-dark);
+      --ink: var(--ink-dark);
+      --muted: var(--muted-dark);
+      --faint: var(--faint-dark);
+      --line: var(--line-dark);
+      --line-strong: var(--line-strong-dark);
+      --accent: var(--accent-dark);
+      --accent-strong: var(--accent-strong-dark);
+      --accent-soft: var(--accent-soft-dark);
+      --mesh-sapphire: var(--mesh-sapphire-dark);
+      --mesh-ember: var(--mesh-ember-dark);
+      --halftone: var(--halftone-dark);
+      --flap-top: var(--flap-top-dark);
+      --flap-bot: var(--flap-bot-dark);
+      --header: var(--header-dark);
+      --shadow: var(--shadow-dark);
+    }
   }
-  ::-webkit-scrollbar-track {
-    background: #0a0a0a;
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
   }
-  ::-webkit-scrollbar-thumb {
-    background: #333;
-    border-radius: 5px;
-    border: 2px solid #0a0a0a;
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
   }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #444;
+
+  @supports (color: light-dark(white, black)) {
+    :root {
+      --bg: light-dark(var(--bg-light), var(--bg-dark));
+      --bg-2: light-dark(var(--bg-2-light), var(--bg-2-dark));
+      --glass: light-dark(var(--glass-light), var(--glass-dark));
+      --glass-edge: light-dark(var(--glass-edge-light), var(--glass-edge-dark));
+      --ink: light-dark(var(--ink-light), var(--ink-dark));
+      --muted: light-dark(var(--muted-light), var(--muted-dark));
+      --faint: light-dark(var(--faint-light), var(--faint-dark));
+      --line: light-dark(var(--line-light), var(--line-dark));
+      --line-strong: light-dark(var(--line-strong-light), var(--line-strong-dark));
+      --accent: light-dark(var(--accent-light), var(--accent-dark));
+      --accent-strong: light-dark(var(--accent-strong-light), var(--accent-strong-dark));
+      --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+      --mesh-sapphire: light-dark(var(--mesh-sapphire-light), var(--mesh-sapphire-dark));
+      --mesh-ember: light-dark(var(--mesh-ember-light), var(--mesh-ember-dark));
+      --halftone: light-dark(var(--halftone-light), var(--halftone-dark));
+      --flap-top: light-dark(var(--flap-top-light), var(--flap-top-dark));
+      --flap-bot: light-dark(var(--flap-bot-light), var(--flap-bot-dark));
+      --header: light-dark(var(--header-light), var(--header-dark));
+      --shadow: light-dark(var(--shadow-light), var(--shadow-dark));
+    }
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--ink);
+    scrollbar-color: var(--line-strong) transparent;
+    scrollbar-width: thin;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size-adjust: from-font;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-size-adjust: from-font;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+
+  .hero-display {
+    font-size: clamp(2.25rem, 1.5rem + 2.7vw, 3.45rem);
+    line-height: 1.08;
+    letter-spacing: -0.028em;
+  }
+
+  .font-editorial {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 450;
+    font-optical-sizing: auto;
+  }
+
+  @supports not (font-size-adjust: from-font) {
+    .font-editorial {
+      font-size: 1.05em;
+      line-height: 1;
+    }
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 1rem;
+    z-index: 60;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--accent);
+    color: #fff8f4;
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+  .skip-link:focus {
+    left: 1rem;
+  }
+
+  /* Gradient Mesh + Subtle Editorial Halftone */
+  .site-atmosphere {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 68% 52% at 14% -4%, var(--mesh-sapphire), transparent 66%),
+      radial-gradient(ellipse 46% 40% at 88% 8%, var(--mesh-ember), transparent 62%),
+      radial-gradient(var(--halftone) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 22px 22px;
+  }
+
+  .font-code {
+    font-family: var(--font-mono);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  /* Glassmorphism surface */
+  .glass-panel {
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line);
+    box-shadow:
+      var(--shadow),
+      inset 0 1px 0 var(--glass-edge);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .glass-panel:hover {
+    border-color: var(--line-strong);
+  }
+
+  /* Split-Flap mechanical counter */
+  .split-flap-tile {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.3rem 0.75rem;
+    border-radius: 0.5rem;
+    background: linear-gradient(
+      180deg,
+      var(--flap-top) 0%,
+      var(--flap-top) 49%,
+      var(--flap-bot) 51%,
+      var(--flap-bot) 100%
+    );
+    border: 1px solid var(--line-strong);
+    box-shadow:
+      0 6px 16px -8px rgba(8, 17, 38, 0.35),
+      inset 0 1px 0 var(--glass-edge);
+  }
+
+  .split-flap-tile::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 1px;
+    background: var(--line-strong);
+    pointer-events: none;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.2rem 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: var(--bg-2);
+  }
+
+  .btn-ember {
+    background: #ff5a12;
+    color: #fff8f4;
+    box-shadow: 0 10px 24px -10px rgba(255, 90, 18, 0.65);
+  }
+  .btn-ember:hover {
+    background: #e04806;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .btn-primary:hover {
+    opacity: 0.9;
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--line-strong);
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    color: var(--ink);
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .link-arrow {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.15s ease, color 0.15s ease;
+  }
+  .link-arrow:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+
+  /* Theme toggle icons (pure CSS state) */
+  .theme-icon-sun {
+    display: none;
+  }
+  .theme-icon-moon {
+    display: inline-flex;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-sun {
+      display: inline-flex;
+    }
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-moon {
+      display: none;
+    }
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-sun {
+    display: inline-flex;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-moon {
+    display: none;
+  }
+
+  /* Kinetic entrance + Scroll-driven reveal */
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes kinetic-rise {
+      from {
+        opacity: 0;
+        translate: 0 14px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    .kinetic-1 {
+      animation: kinetic-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .kinetic-2 {
+      animation: kinetic-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+    .kinetic-3 {
+      animation: kinetic-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+    }
+
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      @keyframes fade-up {
+        from {
+          opacity: 0.35;
+          translate: 0 16px;
+        }
+        to {
+          opacity: 1;
+          translate: 0 0;
+        }
+      }
+      .reveal {
+        animation: fade-up auto linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 22%;
+      }
+    }
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (forced-colors: active) {
+    .glass-panel,
+    .split-flap-tile,
+    .tag {
+      border: 1px solid CanvasText;
+    }
   }
 </style>

@@ -1,0 +1,305 @@
+---
+// Interactive wireframe particle globe highlighting LATAM settlement rails.
+---
+
+<figure class="relative w-full max-w-[480px] mx-auto">
+  <div class="relative aspect-square">
+    <canvas
+      data-globe
+      aria-hidden="true"
+      class="absolute inset-0 h-full w-full text-[var(--ink)]"
+    ></canvas>
+    <span data-globe-accent class="hidden text-[var(--accent)]" aria-hidden="true"></span>
+  </div>
+  <figcaption class="mt-2 text-center font-code text-[11px] uppercase tracking-[0.14em] text-[var(--faint)]">
+    BRL · MXN · COP · USD · USDT Rails
+  </figcaption>
+</figure>
+
+<script>
+  type Vec = [number, number, number];
+
+  const canvas = document.querySelector<HTMLCanvasElement>("[data-globe]");
+  const accentProbe = document.querySelector<HTMLElement>("[data-globe-accent]");
+
+  if (canvas && accentProbe) {
+    const ctx = canvas.getContext("2d")!;
+    const DEG = Math.PI / 180;
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Coarse outline of Latin America (lon, lat) used to highlight land dots.
+    const latam: [number, number][] = [
+      [-117, 32.5], [-108, 31.5], [-104, 29.5], [-100, 28], [-97, 26], [-97.5, 22], [-96, 19],
+      [-94, 18], [-91, 18.5], [-90, 21], [-87, 21], [-88, 18], [-88, 16], [-84, 15.5], [-83, 14],
+      [-83, 11], [-81, 9], [-79, 9.3], [-77, 8], [-75, 11], [-72, 12], [-63, 10.5], [-60, 8],
+      [-52, 5], [-50, 0], [-44, -2], [-35, -5], [-35, -9], [-39, -15], [-40, -22], [-48, -26],
+      [-53, -34], [-58, -38], [-62, -40], [-65, -45], [-68, -50], [-69, -55], [-73, -53],
+      [-75, -47], [-73, -40], [-72, -30], [-71, -18], [-76, -14], [-81, -6], [-80, -2], [-79, 1],
+      [-77, 4], [-78, 8], [-79, 9], [-83, 10], [-84, 11], [-87, 13], [-92, 15], [-95, 16],
+      [-97, 16], [-105, 20], [-106, 23], [-110, 24], [-112, 29], [-115, 31],
+    ];
+
+    function insideLatam(lon: number, lat: number): boolean {
+      let inside = false;
+      for (let i = 0, j = latam.length - 1; i < latam.length; j = i++) {
+        const [xi, yi] = latam[i];
+        const [xj, yj] = latam[j];
+        if (yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) {
+          inside = !inside;
+        }
+      }
+      return inside;
+    }
+
+    const toVec = (lat: number, lon: number): Vec => [
+      Math.cos(lat * DEG) * Math.sin(lon * DEG),
+      Math.sin(lat * DEG),
+      Math.cos(lat * DEG) * Math.cos(lon * DEG),
+    ];
+
+    // Fibonacci sphere of particles.
+    const COUNT = 2600;
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    const dots: { v: Vec; land: boolean }[] = [];
+    for (let i = 0; i < COUNT; i++) {
+      const y = 1 - (i / (COUNT - 1)) * 2;
+      const r = Math.sqrt(1 - y * y);
+      const theta = golden * i;
+      const x = Math.cos(theta) * r;
+      const z = Math.sin(theta) * r;
+      const lat = Math.asin(y) / DEG;
+      const lon = Math.atan2(x, z) / DEG;
+      dots.push({ v: [x, y, z], land: insideLatam(lon, lat) });
+    }
+
+    // Wireframe graticule.
+    const graticule: Vec[][] = [];
+    for (let lat = -60; lat <= 60; lat += 30) {
+      const line: Vec[] = [];
+      for (let lon = -180; lon <= 180; lon += 4) line.push(toVec(lat, lon));
+      graticule.push(line);
+    }
+    for (let lon = -180; lon < 180; lon += 30) {
+      const line: Vec[] = [];
+      for (let lat = -90; lat <= 90; lat += 4) line.push(toVec(lat, lon));
+      graticule.push(line);
+    }
+
+    const hub = { name: "Costa Rica", lat: 9.93, lon: -84.08, align: "left" as const, dy: 2 };
+    const cities = [
+      { name: "Mexico City", lat: 19.43, lon: -99.13, align: "left" as const, dy: -6 },
+      { name: "Bogotá", lat: 4.71, lon: -74.07, align: "right" as const, dy: 6 },
+      { name: "São Paulo", lat: -23.55, lon: -46.63, align: "auto" as const, dy: 0 },
+      { name: "Buenos Aires", lat: -34.6, lon: -58.38, align: "auto" as const, dy: 0 },
+    ];
+
+    // Great-circle arcs lifted above the surface.
+    const arcs: Vec[][] = cities.map((city) => {
+      const a = toVec(hub.lat, hub.lon);
+      const b = toVec(city.lat, city.lon);
+      const dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+      const omega = Math.acos(Math.min(1, Math.max(-1, dot)));
+      const lift = 0.1 + omega * 0.35;
+      const points: Vec[] = [];
+      const steps = 60;
+      for (let s = 0; s <= steps; s++) {
+        const t = s / steps;
+        const k1 = Math.sin((1 - t) * omega) / Math.sin(omega);
+        const k2 = Math.sin(t * omega) / Math.sin(omega);
+        const h = 1 + lift * Math.sin(Math.PI * t);
+        points.push([
+          (a[0] * k1 + b[0] * k2) * h,
+          (a[1] * k1 + b[1] * k2) * h,
+          (a[2] * k1 + b[2] * k2) * h,
+        ]);
+      }
+      return points;
+    });
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let ink = "#13285a";
+    let accent = "#ff5a12";
+    let lastColorRead = 0;
+
+    function readColors() {
+      ink = getComputedStyle(canvas!).color;
+      accent = getComputedStyle(accentProbe!).color;
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas!.clientWidth;
+      height = canvas!.clientHeight;
+      canvas!.width = Math.round(width * dpr);
+      canvas!.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw(time: number) {
+      if (time - lastColorRead > 500) {
+        readColors();
+        lastColorRead = time;
+      }
+
+      const lon0 = (-68 + 18 * Math.sin(time * 0.00011)) * DEG;
+      const lat0 = -12 * DEG;
+      const cosA = Math.cos(lon0), sinA = Math.sin(lon0);
+      const cosB = Math.cos(lat0), sinB = Math.sin(lat0);
+      const R = Math.min(width, height) * 0.43;
+      const cx = width / 2;
+      const cy = height / 2;
+
+      const project = (v: Vec): [number, number, number] => {
+        const x1 = v[0] * cosA - v[2] * sinA;
+        const z1 = v[0] * sinA + v[2] * cosA;
+        const y2 = v[1] * cosB - z1 * sinB;
+        const z2 = v[1] * sinB + z1 * cosB;
+        return [cx + x1 * R, cy - y2 * R, z2];
+      };
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Sphere outline.
+      ctx.globalAlpha = 0.18;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Wireframe graticule (front hemisphere only).
+      ctx.globalAlpha = 0.08;
+      for (const line of graticule) {
+        ctx.beginPath();
+        let drawing = false;
+        for (const v of line) {
+          const [x, y, z] = project(v);
+          if (z > 0) {
+            drawing ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+            drawing = true;
+          } else {
+            drawing = false;
+          }
+        }
+        ctx.stroke();
+      }
+
+      // Particles.
+      ctx.fillStyle = ink;
+      for (const dot of dots) {
+        const [x, y, z] = project(dot.v);
+        if (z <= 0) continue;
+        if (dot.land) {
+          ctx.globalAlpha = 0.35 + 0.6 * z;
+          ctx.fillRect(x - 1, y - 1, 2, 2);
+        } else {
+          ctx.globalAlpha = 0.1 * z;
+          ctx.fillRect(x - 0.6, y - 0.6, 1.2, 1.2);
+        }
+      }
+
+      // Settlement arcs with travelling pulses.
+      ctx.strokeStyle = accent;
+      ctx.fillStyle = accent;
+      ctx.lineWidth = 1.4;
+      arcs.forEach((arc, index) => {
+        ctx.globalAlpha = 0.75;
+        ctx.beginPath();
+        let drawing = false;
+        for (const v of arc) {
+          const [x, y, z] = project(v);
+          if (z > -0.1) {
+            drawing ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+            drawing = true;
+          } else {
+            drawing = false;
+          }
+        }
+        ctx.stroke();
+
+        if (!reduceMotion) {
+          const t = (time * 0.00035 + index * 0.33) % 1;
+          const head = arc[Math.floor(t * (arc.length - 1))];
+          const [hx, hy, hz] = project(head);
+          if (hz > -0.1) {
+            ctx.globalAlpha = 0.25;
+            ctx.beginPath();
+            ctx.arc(hx, hy, 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+            ctx.beginPath();
+            ctx.arc(hx, hy, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      });
+
+      // City markers and labels.
+      ctx.font = '500 10.5px "JetBrains Mono Variable", ui-monospace, monospace';
+      ctx.textBaseline = "middle";
+      const pulse = reduceMotion ? 0.5 : (time * 0.001) % 1;
+      for (const city of [hub, ...cities]) {
+        const [x, y, z] = project(toVec(city.lat, city.lon));
+        if (z <= 0) continue;
+        ctx.fillStyle = accent;
+        ctx.strokeStyle = accent;
+        ctx.globalAlpha = 0.5 * (1 - pulse);
+        ctx.beginPath();
+        ctx.arc(x, y, 3 + pulse * 9, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = ink;
+        ctx.globalAlpha = 0.85;
+        const placeLeft =
+          city.align === "left" || (city.align === "auto" && x > cx + R * 0.25);
+        ctx.textAlign = placeLeft ? "right" : "left";
+        ctx.fillText(city.name, placeLeft ? x - 9 : x + 9, y + city.dy);
+      }
+      ctx.textAlign = "start";
+      ctx.globalAlpha = 1;
+    }
+
+    let rafId = 0;
+    let running = false;
+
+    const loop = (time: number) => {
+      draw(time);
+      rafId = requestAnimationFrame(loop);
+    };
+
+    const start = () => {
+      if (running || reduceMotion) return;
+      running = true;
+      rafId = requestAnimationFrame(loop);
+    };
+
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(rafId);
+    };
+
+    const redrawStatic = () => {
+      lastColorRead = -Infinity;
+      draw(0);
+    };
+
+    new ResizeObserver(() => {
+      resize();
+      redrawStatic();
+    }).observe(canvas);
+
+    new IntersectionObserver(([entry]) => {
+      entry.isIntersecting ? start() : stop();
+    }).observe(canvas);
+
+    // Keep colors in sync with theme changes even when animation is paused.
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) new MutationObserver(redrawStatic).observe(meta, { attributes: true });
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawStatic);
+  }
+</script>
