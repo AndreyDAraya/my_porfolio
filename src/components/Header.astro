@@ -22,12 +22,12 @@ const navItems = [
       <BrandMark size="md" />
     </a>
 
-    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8">
+    <nav aria-label="Primary" class="hidden md:flex items-center gap-8">
       {
         navItems.map((item) => (
           <a
             href={item.href}
-            class="text-sm text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
+            class="inline-flex items-center min-h-[28px] text-sm text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
           >
             {item.label}
           </a>
@@ -39,7 +39,7 @@ const navItems = [
       <button
         type="button"
         data-theme-toggle
-        class="inline-flex items-center justify-center h-9 w-9 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--bg-2)] transition-colors"
+        class="inline-flex items-center justify-center min-h-9 min-w-9 p-2 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--bg-2)] transition-colors"
       >
         <span class="theme-icon-sun">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

@@ -20,7 +20,7 @@ const icons: Record<string, string> = {
 <Layout title="Andrey Delgado Araya — Head of Software Engineering">
   <Header />
 
-  <main id="main-content" class="max-w-5xl mx-auto px-6">
+  <main id="main-content" tabindex="-1" class="max-w-5xl mx-auto px-6 focus:outline-none">
     <!-- Signature Hero: Kinetic Editorial Typography + 3D Wireframe Particle Globe -->
     <section class="pt-14 pb-16 md:pt-20 md:pb-24">
       <div class="grid md:grid-cols-12 gap-10 items-center">
@@ -159,7 +159,7 @@ const icons: Record<string, string> = {
                 </h3>
                 <p class="text-sm text-[var(--muted)] leading-relaxed mb-5">{area.description}</p>
 
-                <ul class="mt-auto pt-4 border-t border-[var(--line)] space-y-2">
+                <ul role="list" class="mt-auto pt-4 border-t border-[var(--line)] space-y-2">
                   {area.items.map((item) => (
                     <li class="flex items-center gap-2.5 text-sm text-[var(--ink)]">
                       <span class="h-1.5 w-1.5 bg-[var(--accent)] shrink-0" aria-hidden="true" />
@@ -181,7 +181,7 @@ const icons: Record<string, string> = {
             Education
           </h2>
         </div>
-        <ul class="border-t border-[var(--line)]">
+        <ul role="list" class="border-t border-[var(--line)]">
           {
             education.map((edu) => (
               <li class="grid sm:grid-cols-12 gap-x-8 gap-y-1 py-5 border-b border-[var(--line)]">
@@ -240,7 +240,7 @@ const icons: Record<string, string> = {
     <div class="max-w-5xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-[var(--faint)]">
       <p class="flex items-center gap-2.5">
         <BrandMark size="sm" />
-        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <span>© {Math.max(2027, new Date().getFullYear())} {profile.name}</span>
       </p>
       <div class="flex flex-wrap items-center gap-6 font-code text-xs">
         <a href={profile.links.obsidiam} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition-colors">Obsidiam</a>

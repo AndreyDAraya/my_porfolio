@@ -15,7 +15,7 @@ import { experience } from "../data/profile";
     </p>
   </div>
 
-  <ol class="border-t border-[var(--line)]">
+  <ol role="list" class="border-t border-[var(--line)]">
     {
       experience.map((job) => (
         <li
@@ -62,7 +62,7 @@ import { experience } from "../data/profile";
 
             <p class="text-[15px] text-[var(--muted)] leading-relaxed mb-4">{job.summary}</p>
 
-            <ul class="space-y-2 mb-4">
+            <ul role="list" class="space-y-2 mb-4">
               {job.impact.map((point) => (
                 <li class="relative pl-4 text-[15px] text-[var(--ink)] leading-relaxed before:absolute before:left-0 before:top-[0.68em] before:h-1.5 before:w-1.5 before:bg-[var(--accent)]">
                   {point}

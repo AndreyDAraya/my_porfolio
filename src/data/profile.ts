@@ -48,7 +48,7 @@ export const profile = {
   headline:
     "I lead engineering for institutional trading infrastructure and build commerce platforms for Latin America.",
   summary:
-    "Head of Software Engineering at Obsidiam (a Tether portfolio company), leading the architecture of its B2B FX, corporate treasury and OTC liquidity platform — settling BRL, MXN, COP, USD and USDT across banking rails in Brazil, Mexico, Colombia and Argentina. In 10+ years I have shipped banking, fintech and commerce systems, and built MallFeed solo end-to-end on ts-atlas ahead of its January 2027 launch.",
+    "Head of Software Engineering at Obsidiam (a Tether portfolio company), leading the architecture of its B2B FX, corporate treasury and OTC liquidity platform — settling BRL, MXN, COP, USD and USDT across banking rails in Brazil, Mexico, Colombia and Argentina. In 10+ years I have shipped banking, fintech and commerce systems, and single-handedly built MallFeed end-to-end on ts-atlas ahead of its January 2027 launch.",
   links: {
     linkedin: "https://www.linkedin.com/in/andrey-d-araya/",
     github: "https://github.com/AndreyDAraya",
@@ -82,7 +82,7 @@ export const currentWork: CurrentWork[] = [
     name: "MallFeed",
     title: "Costa Rica's largest digital mall",
     description:
-      "Social commerce marketplace built solo end-to-end in 5 months on ts-atlas. The Flutter mobile app, merchant portal, admin operations and Cloudflare edge storefront are complete and preparing for public launch in January 2027.",
+      "Social commerce marketplace built single-handedly end-to-end in 5 months on ts-atlas. The Flutter mobile app, merchant portal, admin operations and Cloudflare edge storefront are complete and preparing for public launch in January 2027.",
     tags: ["Flutter", "ts-atlas", "TypeScript", "PostgreSQL", "Cloudflare Workers"],
     link: { label: "mallfeed.com", href: "https://mallfeed.com" },
   },
@@ -92,7 +92,7 @@ export const currentWork: CurrentWork[] = [
     name: "ts-atlas",
     title: "A backend architecture for the AI era",
     description:
-      "Zero-dependency TypeScript framework built on commands, facts and capabilities so engineers and AI agents compute exact system context — proven by powering all of MallFeed solo in 5 months.",
+      "Zero-dependency TypeScript framework built on commands, facts and capabilities so engineers and AI agents compute exact system context — proven by powering all of MallFeed end-to-end by a single engineer in 5 months.",
     tags: ["TypeScript", "Node 24", "PostgreSQL", "OpenAPI 3.1"],
     link: { label: "ts-atlas.com", href: "https://ts-atlas.com" },
   },
@@ -123,7 +123,7 @@ export const experience: ExperienceItem[] = [
     location: "Costa Rica",
     current: true,
     summary:
-      "Architecting and building Costa Rica's largest digital mall and social commerce marketplace solo end-to-end ahead of its January 2027 public launch.",
+      "Single-handedly architecting and building Costa Rica's largest digital mall and social commerce marketplace end-to-end ahead of its January 2027 public launch.",
     impact: [
       "Engineered the entire platform in 5 months on ts-atlas: event-driven TypeScript & PostgreSQL backend, merchant portal, plan & payment administration, and public storefront.",
       "Built the native cross-platform Flutter mobile application for real-time product discovery, store feeds and social shopping.",
