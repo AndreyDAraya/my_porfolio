@@ -1,13 +1,14 @@
 ---
-import { profile } from "../data/profile";
+import { getSiteContent, profile, type Locale } from "../data/profile";
 import BrandMark from "./BrandMark.astro";
 
-const navItems = [
-  { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
-  { label: "Expertise", href: "#expertise" },
-  { label: "Contact", href: "#contact" },
-];
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const { nav } = getSiteContent(locale);
+const homeHref = locale === "es" ? "/es/" : "/";
 ---
 
 <header
@@ -15,16 +16,16 @@ const navItems = [
 >
   <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
     <a
-      href="#"
-      aria-label="@AndreyDAraya home"
+      href={homeHref}
+      aria-label={nav.homeLabel}
       class="group inline-flex items-center hover:opacity-90 transition-opacity"
     >
       <BrandMark size="md" />
     </a>
 
-    <nav aria-label="Primary" class="hidden md:flex items-center gap-8">
+    <nav aria-label={nav.primaryLabel} class="hidden md:flex items-center gap-7">
       {
-        navItems.map((item) => (
+        nav.items.map((item) => (
           <a
             href={item.href}
             class="inline-flex items-center min-h-[28px] text-sm text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
@@ -36,6 +37,42 @@ const navItems = [
     </nav>
 
     <div class="flex items-center gap-2">
+      <!-- Language Switcher (EN default at /, ES at /es/) -->
+      <div
+        role="group"
+        aria-label={nav.languageLabel}
+        class="inline-flex items-center rounded-lg border border-[var(--line)] bg-[var(--bg-2)]/70 p-0.5 font-code text-xs"
+      >
+        <a
+          href="/"
+          hreflang="en"
+          lang="en"
+          aria-current={locale === "en" ? "page" : undefined}
+          class:list={[
+            "inline-flex items-center justify-center min-h-[30px] min-w-[32px] px-2 rounded-md transition-colors",
+            locale === "en"
+              ? "bg-[var(--accent)] text-white font-semibold"
+              : "text-[var(--muted)] hover:text-[var(--ink)]",
+          ]}
+        >
+          EN
+        </a>
+        <a
+          href="/es/"
+          hreflang="es"
+          lang="es"
+          aria-current={locale === "es" ? "page" : undefined}
+          class:list={[
+            "inline-flex items-center justify-center min-h-[30px] min-w-[32px] px-2 rounded-md transition-colors",
+            locale === "es"
+              ? "bg-[var(--accent)] text-white font-semibold"
+              : "text-[var(--muted)] hover:text-[var(--ink)]",
+          ]}
+        >
+          ES
+        </a>
+      </div>
+
       <button
         type="button"
         data-theme-toggle
@@ -46,13 +83,13 @@ const navItems = [
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <span class="sr-only">Switch to light theme</span>
+          <span class="sr-only">{nav.switchToLight}</span>
         </span>
         <span class="theme-icon-moon">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
-          <span class="sr-only">Switch to dark theme</span>
+          <span class="sr-only">{nav.switchToDark}</span>
         </span>
       </button>
 
@@ -60,9 +97,9 @@ const navItems = [
         href={profile.links.linkedin}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn-ember text-sm font-medium px-4 py-2 rounded-lg transition-colors"
+        class="btn-ember hidden sm:inline-flex text-sm font-medium px-4 py-2 rounded-lg transition-colors"
       >
-        Get in touch
+        {nav.cta}
       </a>
     </div>
   </div>

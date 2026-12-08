@@ -2,25 +2,27 @@
 import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/newsreader/opsz-italic.css";
 import "@fontsource-variable/jetbrains-mono";
+import { getSiteContent, type Locale } from "../data/profile";
 
 interface Props {
-  title: string;
+  locale?: Locale;
+  title?: string;
   description?: string;
 }
 
-const {
-  title,
-  description = "Andrey Delgado Araya — Head of Software Engineering at Obsidiam, founder of mallfeed and author of ts-atlas.",
-} = Astro.props;
+const { locale = "en" } = Astro.props;
+const content = getSiteContent(locale);
+const title = Astro.props.title ?? content.meta.title;
+const description = Astro.props.description ?? content.meta.description;
 
-const canonicalUrl = new URL(
-  Astro.url.pathname,
-  Astro.site ?? "https://andrey-d-araya.dev"
-);
+const siteBase = Astro.site ?? new URL("https://andrey-d-araya.dev");
+const canonicalUrl = new URL(Astro.url.pathname, siteBase);
+const enUrl = new URL("/", siteBase);
+const esUrl = new URL("/es/", siteBase);
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang={locale} class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,9 +40,14 @@ const canonicalUrl = new URL(
     </script>
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
     <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin />
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={locale === "es" ? "es_CR" : "en_US"} />
+    <meta property="og:locale:alternate" content={locale === "es" ? "en_US" : "es_CR"} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -54,7 +61,7 @@ const canonicalUrl = new URL(
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body class="antialiased overflow-x-hidden">
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <a href="#main-content" class="skip-link">{content.meta.skipToContent}</a>
     <div class="site-atmosphere" aria-hidden="true"></div>
     <slot />
   </body>

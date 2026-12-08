@@ -1,23 +1,33 @@
 ---
-import { experience } from "../data/profile";
+import { getSiteContent, type Locale } from "../data/profile";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const { experienceSection } = getSiteContent(locale);
 ---
 
 <section id="experience" class="scroll-mt-24 reveal">
   <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
     <div>
-      <p class="eyebrow mb-3">02 · Track Record</p>
+      <p class="eyebrow mb-3">{experienceSection.eyebrow}</p>
       <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-[var(--ink)]">
-        Professional <span class="font-editorial text-[var(--accent)]">experience</span>
+        {experienceSection.headingStart}{" "}
+        <span class="font-editorial text-[var(--accent)]">
+          {experienceSection.headingAccent}
+        </span>
       </h2>
     </div>
     <p class="text-sm text-[var(--muted)] max-w-md">
-      10+ years shipping institutional OTC, digital banking, crypto fintech and B2B commerce across Latin America.
+      {experienceSection.subtitle}
     </p>
   </div>
 
   <ol role="list" class="border-t border-[var(--line)]">
     {
-      experience.map((job) => (
+      experienceSection.items.map((job) => (
         <li
           class:list={[
             "grid md:grid-cols-12 gap-x-8 gap-y-3 py-8 border-b border-[var(--line)] transition-colors",
@@ -55,7 +65,7 @@ import { experience } from "../data/profile";
               </h3>
               {job.current && (
                 <span class="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-code text-[11px] font-medium text-[var(--accent)]">
-                  Current
+                  {experienceSection.currentBadge}
                 </span>
               )}
             </div>

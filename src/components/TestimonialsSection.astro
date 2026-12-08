@@ -1,0 +1,107 @@
+---
+import { getSiteContent, type Locale } from "../data/profile";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const { testimonialsSection } = getSiteContent(locale);
+const isSingle = testimonialsSection.items.length === 1;
+---
+
+<section id="testimonials" class="scroll-mt-24 reveal">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+    <div>
+      <p class="eyebrow mb-3">{testimonialsSection.eyebrow}</p>
+      <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-[var(--ink)]">
+        {testimonialsSection.headingStart}{" "}
+        <span class="font-editorial text-[var(--accent)]">
+          {testimonialsSection.headingAccent}
+        </span>
+      </h2>
+    </div>
+    <p class="text-sm text-[var(--muted)] max-w-md">
+      {testimonialsSection.subtitle}
+    </p>
+  </div>
+
+  <div class={isSingle ? "grid" : "grid md:grid-cols-2 gap-6 items-stretch"}>
+    {
+      testimonialsSection.items.map((item) => (
+        <figure class="glass-panel rounded-2xl p-7 sm:p-9 md:p-10 flex flex-col justify-between relative overflow-hidden">
+          <!-- Bauhaus top accent rule -->
+          <div class="flex items-center justify-between gap-4 mb-6">
+            <div class="flex items-center gap-2" aria-hidden="true">
+              <span class="h-[3px] w-10 bg-[var(--accent)]" />
+              <span class="h-[3px] w-4 bg-[var(--ink)]" />
+              <span class="h-[3px] w-2 bg-[var(--line-strong)]" />
+            </div>
+            {item.context && (
+              <span class="font-code text-[11px] uppercase tracking-wider text-[var(--faint)] text-right">
+                {item.context}
+              </span>
+            )}
+          </div>
+
+          <blockquote
+            cite={item.authorUrl ?? item.companyUrl}
+            class="relative mb-8"
+          >
+            <span
+              aria-hidden="true"
+              class="font-editorial text-5xl leading-none text-[var(--accent)]/60 select-none block -mb-3"
+            >
+              “
+            </span>
+            <p class="text-base sm:text-lg md:text-[19px] text-[var(--ink)] leading-relaxed font-normal">
+              {item.quote}
+            </p>
+          </blockquote>
+
+          <figcaption class="pt-6 border-t border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-base font-semibold tracking-tight text-[var(--ink)]">
+                {item.author}
+              </p>
+              <p class="text-sm text-[var(--muted)] mt-0.5">
+                <span>{item.role}</span>
+                <span class="text-[var(--faint)] mx-1.5" aria-hidden="true">·</span>
+                <a
+                  href={item.companyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-arrow font-medium text-[var(--ink)]"
+                >
+                  {item.company} ↗
+                </a>
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 font-code text-xs">
+              {item.authorUrl && (
+                <a
+                  href={item.authorUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-arrow inline-flex items-center min-h-[28px]"
+                >
+                  {testimonialsSection.linkedinLabel}
+                  <span class="sr-only"> — {item.author}</span> ↗
+                </a>
+              )}
+              <a
+                href={item.companyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-arrow inline-flex items-center min-h-[28px] text-[var(--muted)] hover:text-[var(--accent)]"
+              >
+                {item.companyUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")} ↗
+              </a>
+            </div>
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</section>

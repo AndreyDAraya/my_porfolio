@@ -1,4 +1,12 @@
 ---
+import { getSiteContent, type Locale } from "../data/profile";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const { hero } = getSiteContent(locale);
 // Interactive wireframe particle globe highlighting LATAM settlement rails.
 ---
 
@@ -12,14 +20,18 @@
     <span data-globe-accent class="hidden text-[var(--accent)]" aria-hidden="true"></span>
   </div>
   <figcaption class="mt-2 flex items-center justify-center gap-3 font-code text-[11px] uppercase tracking-[0.14em] text-[var(--faint)]">
-    <span>BRL · MXN · COP · USD · USDT Rails</span>
+    <span>{hero.globeCaption}</span>
     <button
       type="button"
       data-globe-toggle
-      aria-label="Pause globe animation"
+      data-label-pause={hero.globePause}
+      data-label-play={hero.globePlay}
+      data-aria-pause={hero.globePauseAria}
+      data-aria-play={hero.globePlayAria}
+      aria-label={hero.globePauseAria}
       class="inline-flex items-center justify-center min-h-[24px] min-w-[24px] rounded border border-[var(--line)] bg-[var(--bg-2)] px-1.5 text-[10px] text-[var(--muted)] hover:text-[var(--ink)] hover:border-[var(--line-strong)] transition-colors"
     >
-      Pause
+      {hero.globePause}
     </button>
   </figcaption>
 </figure>
@@ -280,11 +292,12 @@
 
     const syncButton = () => {
       if (!toggleBtn) return;
-      toggleBtn.textContent = userPaused ? "Play" : "Pause";
-      toggleBtn.setAttribute(
-        "aria-label",
-        userPaused ? "Play globe animation" : "Pause globe animation"
-      );
+      const playLabel = toggleBtn.dataset.labelPlay ?? "Play";
+      const pauseLabel = toggleBtn.dataset.labelPause ?? "Pause";
+      const playAria = toggleBtn.dataset.ariaPlay ?? "Play globe animation";
+      const pauseAria = toggleBtn.dataset.ariaPause ?? "Pause globe animation";
+      toggleBtn.textContent = userPaused ? playLabel : pauseLabel;
+      toggleBtn.setAttribute("aria-label", userPaused ? playAria : pauseAria);
     };
 
     syncButton();

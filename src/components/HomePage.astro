@@ -1,0 +1,300 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "./Header.astro";
+import BrandMark from "./BrandMark.astro";
+import HeroGlobe from "./HeroGlobe.astro";
+import WorkSection from "./WorkSection.astro";
+import ExperienceSection from "./ExperienceSection.astro";
+import TestimonialsSection from "./TestimonialsSection.astro";
+import { getSiteContent, profile, type Locale } from "../data/profile";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const content = getSiteContent(locale);
+
+const icons: Record<string, string> = {
+  backend:
+    '<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>',
+  finance:
+    '<path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/>',
+  platform:
+    '<path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12.5 3.5 3.5 0 0 0 6 19h11.5Z"/>',
+};
+---
+
+<Layout locale={locale} title={content.meta.title} description={content.meta.description}>
+  <Header locale={locale} />
+
+  <main id="main-content" tabindex="-1" class="max-w-5xl mx-auto px-6 focus:outline-none">
+    <!-- Signature Hero: Kinetic Editorial Typography + 3D Wireframe Particle Globe -->
+    <section class="pt-14 pb-16 md:pt-20 md:pb-24">
+      <div class="grid md:grid-cols-12 gap-10 items-center">
+        <div class="md:col-span-7">
+          <!-- Executive Identity Pill with Portrait -->
+          <div class="kinetic-1 inline-flex items-center gap-3 rounded-full border border-[var(--line)] bg-[var(--glass)] backdrop-blur-md pr-4 pl-1.5 py-1.5 mb-7">
+            <img
+              src={profile.avatarUrl}
+              alt={profile.name}
+              width="36"
+              height="36"
+              fetchpriority="high"
+              class="h-9 w-9 rounded-full object-cover border border-[var(--line-strong)]"
+            />
+            <div class="flex flex-wrap items-center gap-x-2 text-xs">
+              <span class="font-semibold text-[var(--ink)]">{profile.name}</span>
+              <span class="text-[var(--faint)]" aria-hidden="true">·</span>
+              <span class="font-code text-[var(--accent)]">
+                {content.hero.role} @ {profile.company}
+              </span>
+            </div>
+          </div>
+
+          <h1 class="kinetic-2 hero-display font-bold text-[var(--ink)] mb-6">
+            {content.hero.headingStart}{" "}
+            <span class="font-editorial text-[var(--accent)]">{content.hero.headingAccent1}</span>{" "}
+            {content.hero.headingMiddle}{" "}
+            <span class="font-editorial text-[var(--accent)]">{content.hero.headingAccent2}</span>{" "}
+            {content.hero.headingEnd}
+          </h1>
+
+          <!-- Bauhaus proportion rule -->
+          <div class="kinetic-2 flex items-center gap-2 mb-6" aria-hidden="true">
+            <span class="h-[3px] w-12 bg-[var(--accent)]"></span>
+            <span class="h-[3px] w-5 bg-[var(--ink)]"></span>
+            <span class="h-[3px] w-2 bg-[var(--line-strong)]"></span>
+          </div>
+
+          <p class="kinetic-3 text-base sm:text-[17px] text-[var(--muted)] leading-relaxed max-w-xl mb-8">
+            {content.hero.summary}
+          </p>
+
+          <div class="kinetic-3 flex flex-wrap items-center gap-3">
+            <a
+              href={profile.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-ember inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors"
+            >
+              {content.hero.linkedinCta} ↗
+            </a>
+            <a
+              href={profile.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors"
+            >
+              {content.hero.githubCta} ↗
+            </a>
+            <a
+              href="#experience"
+              class="inline-flex items-center gap-1.5 px-3 py-2.5 text-sm font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
+            >
+              {content.hero.trackRecordCta} ↓
+            </a>
+          </div>
+        </div>
+
+        <!-- 3D Wireframe + Fibonacci Particle Globe -->
+        <div class="md:col-span-5">
+          <HeroGlobe locale={locale} />
+        </div>
+      </div>
+
+      <!-- Split-Flap Mechanical Telemetry Strip -->
+      <dl class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {
+          content.metrics.map((metric) => (
+            <div class="glass-panel rounded-2xl p-5 flex flex-col items-start justify-between">
+              <dt class="sr-only">{metric.label}</dt>
+              <dd
+                data-flap={metric.value}
+                class="split-flap-tile font-code text-2xl sm:text-3xl font-semibold tracking-tight tabular-nums text-[var(--ink)] mb-3"
+              >
+                {metric.value}
+              </dd>
+              <dd class="text-sm text-[var(--muted)] leading-snug">{metric.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <div class="space-y-28 pb-28">
+      <WorkSection locale={locale} />
+      <ExperienceSection locale={locale} />
+
+      <!-- Expertise (Symmetrical 3-Column Glass + Bauhaus Grid) -->
+      <section id="expertise" class="scroll-mt-24 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="eyebrow mb-3">{content.expertiseSection.eyebrow}</p>
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-[var(--ink)]">
+              {content.expertiseSection.headingStart}{" "}
+              <span class="font-editorial text-[var(--accent)]">
+                {content.expertiseSection.headingAccent}
+              </span>
+            </h2>
+          </div>
+          <p class="text-sm text-[var(--muted)] max-w-md">
+            {content.expertiseSection.subtitle}
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 items-stretch">
+          {
+            content.expertiseSection.items.map((area, idx) => (
+              <div class="glass-panel rounded-2xl p-6 flex flex-col">
+                <div class="flex items-center justify-between mb-5">
+                  <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="20"
+                      height="20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      set:html={icons[area.icon]}
+                    />
+                  </span>
+                  <span class="font-code text-xs text-[var(--faint)]">0{idx + 1}</span>
+                </div>
+
+                <h3 class="text-lg font-semibold tracking-tight text-[var(--ink)] mb-2">
+                  {area.title}
+                </h3>
+                <p class="text-sm text-[var(--muted)] leading-relaxed mb-5">{area.description}</p>
+
+                <ul role="list" class="mt-auto pt-4 border-t border-[var(--line)] space-y-2">
+                  {area.items.map((item) => (
+                    <li class="flex items-center gap-2.5 text-sm text-[var(--ink)]">
+                      <span class="h-1.5 w-1.5 bg-[var(--accent)] shrink-0" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <TestimonialsSection locale={locale} />
+
+      <!-- Education -->
+      <section id="education" class="scroll-mt-24 reveal">
+        <div class="mb-8">
+          <p class="eyebrow mb-3">{content.educationSection.eyebrow}</p>
+          <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--ink)]">
+            {content.educationSection.heading}
+          </h2>
+        </div>
+        <ul role="list" class="border-t border-[var(--line)]">
+          {
+            content.educationSection.items.map((edu) => (
+              <li class="grid sm:grid-cols-12 gap-x-8 gap-y-1 py-5 border-b border-[var(--line)]">
+                <span class="sm:col-span-3 font-code text-xs uppercase tracking-wider tabular-nums text-[var(--accent)]">
+                  {edu.year}
+                </span>
+                <span class="sm:col-span-5 text-[15px] font-medium text-[var(--ink)]">
+                  {edu.degree}
+                </span>
+                <span class="sm:col-span-4 text-sm text-[var(--muted)]">{edu.institution}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- Contact -->
+      <section
+        id="contact"
+        class="scroll-mt-24 reveal glass-panel rounded-2xl px-8 py-12 md:px-12 md:py-14"
+      >
+        <div class="grid md:grid-cols-12 gap-8 items-end">
+          <div class="md:col-span-7">
+            <p class="eyebrow mb-3">{content.contactSection.eyebrow}</p>
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-[var(--ink)] mb-4">
+              {content.contactSection.headingStart}{" "}
+              <span class="font-editorial text-[var(--accent)]">
+                {content.contactSection.headingAccent}
+              </span>{" "}
+              {content.contactSection.headingEnd}
+            </h2>
+            <p class="text-base text-[var(--muted)] leading-relaxed max-w-xl">
+              {content.contactSection.description}
+            </p>
+          </div>
+          <div class="md:col-span-5 flex flex-wrap md:justify-end gap-3 whitespace-nowrap">
+            <a
+              href={profile.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-ember inline-flex items-center rounded-lg px-5 py-2.5 text-sm font-medium transition-colors"
+            >
+              LinkedIn ↗
+            </a>
+            <a
+              href={profile.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary inline-flex items-center rounded-lg px-5 py-2.5 text-sm font-medium transition-colors"
+            >
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-[var(--line)] bg-[var(--header)] backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-[var(--faint)]">
+      <p class="flex items-center gap-2.5">
+        <BrandMark size="sm" />
+        <span>© {Math.max(2027, new Date().getFullYear())} {profile.name}</span>
+      </p>
+      <div class="flex flex-wrap items-center gap-6 font-code text-xs">
+        <a href={profile.links.obsidiam} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition-colors">Obsidiam</a>
+        <a href={profile.links.mallfeed} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition-colors">mallfeed</a>
+        <a href={profile.links.tsAtlas} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition-colors">ts-atlas</a>
+        <a href={profile.links.github} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition-colors">GitHub</a>
+        <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition-colors">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</Layout>
+
+<script>
+  // Tactile Split-Flap mechanical character roll on load (respects reduced motion)
+  if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    const glyphs = "0123456789+$B.%";
+    document.querySelectorAll<HTMLElement>("[data-flap]").forEach((el, idx) => {
+      const target = el.dataset.flap ?? el.textContent ?? "";
+      let step = 0;
+      const totalSteps = 10 + idx * 3;
+      const timer = setInterval(() => {
+        step++;
+        if (step >= totalSteps) {
+          el.textContent = target;
+          clearInterval(timer);
+          return;
+        }
+        el.textContent = target
+          .split("")
+          .map((ch, pos) =>
+            pos < Math.floor((step / totalSteps) * target.length)
+              ? ch
+              : glyphs[(step + pos * 3) % glyphs.length]
+          )
+          .join("");
+      }, 38);
+    });
+  }
+</script>

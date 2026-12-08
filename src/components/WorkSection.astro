@@ -1,5 +1,12 @@
 ---
-import { currentWork } from "../data/profile";
+import { getSiteContent, type Locale } from "../data/profile";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const { workSection } = getSiteContent(locale);
 
 // Bespoke SVG Product & Architecture Diagrams for each flagship system
 const isoDiagrams: Record<string, string> = {
@@ -98,19 +105,22 @@ const isoDiagrams: Record<string, string> = {
 <section id="work" class="scroll-mt-24 reveal">
   <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
     <div>
-      <p class="eyebrow mb-3">01 · Flagship Systems</p>
+      <p class="eyebrow mb-3">{workSection.eyebrow}</p>
       <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-[var(--ink)]">
-        What I'm building <span class="font-editorial text-[var(--accent)]">right now</span>
+        {workSection.headingStart}{" "}
+        <span class="font-editorial text-[var(--accent)]">
+          {workSection.headingAccent}
+        </span>
       </h2>
     </div>
     <p class="text-sm text-[var(--muted)] max-w-md">
-      Production platforms and open-source infrastructure — built for scale, auditability and longevity.
+      {workSection.subtitle}
     </p>
   </div>
 
   <div class="grid md:grid-cols-3 gap-6 items-stretch">
     {
-      currentWork.map((item) => (
+      workSection.items.map((item) => (
         <article class="glass-panel rounded-2xl p-6 flex flex-col">
           <!-- Isometric Blueprint Header -->
           <div class="rounded-xl border border-[var(--line)] bg-[var(--bg-2)]/70 mb-6 overflow-hidden">
@@ -152,7 +162,9 @@ const isoDiagrams: Record<string, string> = {
                 {item.link.label} ↗
               </a>
             ) : (
-              <span class="font-code text-xs text-[var(--faint)]">Institutional B2B · Private</span>
+              <span class="font-code text-xs text-[var(--faint)]">
+                {workSection.privateLabel}
+              </span>
             )}
           </div>
         </article>
