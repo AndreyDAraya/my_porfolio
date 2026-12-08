@@ -5,12 +5,20 @@ export interface Metric {
   label: string;
 }
 
+export interface CoreBadge {
+  label: string;
+  href: string;
+  icon: "fireblocks" | "gtr";
+}
+
 export interface CurrentWork {
   id: string;
   label: string;
   name: string;
   title: string;
   description: string;
+  coreLabel?: string;
+  coreBadges?: CoreBadge[];
   tags: string[];
   link?: { label: string; href: string };
 }
@@ -24,6 +32,7 @@ export interface ExperienceItem {
   summary: string;
   impact: string[];
   stack: string[];
+  stackLinks?: Record<string, string>;
   current?: boolean;
 }
 
@@ -170,11 +179,11 @@ export const contentByLocale: Record<Locale, SiteContent> = {
     },
     hero: {
       role: "Head of Software Engineering",
-      headingStart: "Engineering institutional",
-      headingAccent1: "trading",
-      headingMiddle: "& high-scale",
-      headingAccent2: "commerce",
-      headingEnd: "for Latin America.",
+      headingStart: "Building mission-critical",
+      headingAccent1: "software",
+      headingMiddle: "&",
+      headingAccent2: "platforms",
+      headingEnd: "that evolve with emerging tech.",
       summary:
         "Head of Software Engineering at Obsidiam (a Tether portfolio company), leading the architecture of its B2B FX, corporate treasury and OTC liquidity platform — settling BRL, MXN, COP, USD and USDT across banking rails in Brazil, Mexico, Colombia and Argentina. In 10+ years I have shipped banking, fintech and commerce systems, and single-handedly built mallfeed end-to-end on ts-atlas ahead of its January 2027 launch.",
       linkedinCta: "Connect on LinkedIn",
@@ -206,8 +215,13 @@ export const contentByLocale: Record<Locale, SiteContent> = {
           name: "Obsidiam",
           title: "Smart FX, OTC & global liquidity ($1B+ volume)",
           description:
-            "Leading engineering for a Tether-backed B2B financial platform: firm real-time FX & OTC quotes, same-day (D+0) settlement across PIX, SPEI, wires and USDT, MPC custody and programmatic APIs.",
-          tags: ["Spring Boot", "Temporal", "FIX", "Fireblocks", "Cloudflare", "AWS"],
+            "Leading engineering for a Tether-backed B2B financial platform: firm real-time FX & OTC quotes, same-day (D+0) settlement across PIX, SPEI, wires and USDT, with Fireblocks MPC custody and Global Travel Rule (GTR) at our blockchain core.",
+          coreLabel: "Blockchain core",
+          coreBadges: [
+            { label: "Fireblocks", href: "https://www.fireblocks.com/", icon: "fireblocks" },
+            { label: "Global Travel Rule", href: "https://www.globaltravelrule.com/", icon: "gtr" },
+          ],
+          tags: ["Spring Boot", "Temporal", "FIX", "Cloudflare", "AWS"],
           link: { label: "obsidiam.com", href: "https://www.obsidiam.com" },
         },
         {
@@ -252,17 +266,22 @@ export const contentByLocale: Record<Locale, SiteContent> = {
           impact: [
             "Own architecture for real-time firm RFQ quoting, hedge-first OTC execution, programmatic REST APIs & signed webhooks, and automated D+0 reconciliation.",
             "Lead cross-border banking and digital-dollar (USDT) settlement integrations across Brazil (BRL / PIX), Mexico (MXN / SPEI), Colombia (COP), Argentina, and international USD wires.",
-            "Direct a distributed platform spanning Java (Spring Boot) with Temporal orchestration, a FIX liquidity bridge, real-time WebSockets, Fireblocks MPC custody, Sumsub KYC/KYB/AML, and Zuplo API gateway across AWS and Cloudflare.",
+            "Direct a distributed platform spanning Java (Spring Boot) with Temporal orchestration, a FIX liquidity bridge, real-time WebSockets, Fireblocks MPC custody and Global Travel Rule (GTR) compliance as our blockchain core, Sumsub KYC/KYB/AML, and Zuplo API gateway across AWS and Cloudflare.",
           ],
           stack: [
+            "Fireblocks",
+            "Global Travel Rule (GTR)",
             "Java Spring Boot",
             "Temporal",
             "FIX",
-            "Fireblocks",
             "PIX / SPEI / USD",
             "Cloudflare",
             "AWS",
           ],
+          stackLinks: {
+            Fireblocks: "https://www.fireblocks.com/",
+            "Global Travel Rule (GTR)": "https://www.globaltravelrule.com/",
+          },
         },
         {
           role: "Founder & Principal Engineer",
@@ -396,7 +415,7 @@ export const contentByLocale: Record<Locale, SiteContent> = {
             "OTC quoting & D+0 settlement",
             "FIX liquidity protocol",
             "PIX, SPEI, BRL/MXN/COP/USD & USDT",
-            "Fireblocks MPC custody",
+            "Fireblocks MPC custody & Global Travel Rule (GTR)",
             "KYC/KYB, AML & audit trails",
           ],
         },
@@ -492,11 +511,11 @@ export const contentByLocale: Record<Locale, SiteContent> = {
     },
     hero: {
       role: "Head of Software Engineering",
-      headingStart: "Ingeniería de",
-      headingAccent1: "trading",
-      headingMiddle: "institucional y",
-      headingAccent2: "comercio",
-      headingEnd: "a gran escala para Latinoamérica.",
+      headingStart: "Construyo",
+      headingAccent1: "software",
+      headingMiddle: "crítico y",
+      headingAccent2: "plataformas",
+      headingEnd: "que evolucionan con la tecnología.",
       summary:
         "Head of Software Engineering en Obsidiam (empresa del portafolio de Tether), liderando la arquitectura de su plataforma B2B de FX, tesorería corporativa y liquidez OTC — liquidando BRL, MXN, COP, USD y USDT sobre rieles bancarios de Brasil, México, Colombia y Argentina. En más de 10 años he entregado sistemas bancarios, fintech y de comercio, y construí mallfeed de principio a fin sobre ts-atlas rumbo a su lanzamiento en enero de 2027.",
       linkedinCta: "Conectar en LinkedIn",
@@ -528,8 +547,13 @@ export const contentByLocale: Record<Locale, SiteContent> = {
           name: "Obsidiam",
           title: "Smart FX, OTC y liquidez global ($1B+ en volumen)",
           description:
-            "Liderando la ingeniería de una plataforma financiera B2B respaldada por Tether: cotizaciones FX y OTC firmes en tiempo real, liquidación el mismo día (D+0) vía PIX, SPEI, transferencias y USDT, custodia MPC y APIs programáticas.",
-          tags: ["Spring Boot", "Temporal", "FIX", "Fireblocks", "Cloudflare", "AWS"],
+            "Liderando la ingeniería de una plataforma financiera B2B respaldada por Tether: cotizaciones FX y OTC firmes en tiempo real, liquidación el mismo día (D+0) vía PIX, SPEI, transferencias y USDT, con custodia MPC en Fireblocks y Global Travel Rule (GTR) como núcleo blockchain.",
+          coreLabel: "Núcleo blockchain",
+          coreBadges: [
+            { label: "Fireblocks", href: "https://www.fireblocks.com/", icon: "fireblocks" },
+            { label: "Global Travel Rule", href: "https://www.globaltravelrule.com/", icon: "gtr" },
+          ],
+          tags: ["Spring Boot", "Temporal", "FIX", "Cloudflare", "AWS"],
           link: { label: "obsidiam.com", href: "https://www.obsidiam.com" },
         },
         {
@@ -574,17 +598,22 @@ export const contentByLocale: Record<Locale, SiteContent> = {
           impact: [
             "Responsable de la arquitectura para cotización RFQ firme en tiempo real, ejecución OTC hedge-first, APIs REST programáticas con webhooks firmados y conciliación automática D+0.",
             "Lidero integraciones bancarias transfronterizas y de liquidación en dólar digital (USDT) en Brasil (BRL / PIX), México (MXN / SPEI), Colombia (COP), Argentina y transferencias internacionales en USD.",
-            "Dirijo una plataforma distribuida con Java (Spring Boot) y orquestación en Temporal, puente de liquidez FIX, WebSockets en tiempo real, custodia MPC con Fireblocks, KYC/KYB/AML con Sumsub y API gateway en Zuplo sobre AWS y Cloudflare.",
+            "Dirijo una plataforma distribuida con Java (Spring Boot) y orquestación en Temporal, puente de liquidez FIX, WebSockets en tiempo real, custodia MPC en Fireblocks y cumplimiento de Global Travel Rule (GTR) como núcleo blockchain, KYC/KYB/AML con Sumsub y API gateway en Zuplo sobre AWS y Cloudflare.",
           ],
           stack: [
+            "Fireblocks",
+            "Global Travel Rule (GTR)",
             "Java Spring Boot",
             "Temporal",
             "FIX",
-            "Fireblocks",
             "PIX / SPEI / USD",
             "Cloudflare",
             "AWS",
           ],
+          stackLinks: {
+            Fireblocks: "https://www.fireblocks.com/",
+            "Global Travel Rule (GTR)": "https://www.globaltravelrule.com/",
+          },
         },
         {
           role: "Fundador e Ingeniero Principal",
@@ -722,7 +751,7 @@ export const contentByLocale: Record<Locale, SiteContent> = {
             "Cotización OTC y liquidación D+0",
             "Protocolo de liquidez FIX",
             "PIX, SPEI, BRL/MXN/COP/USD y USDT",
-            "Custodia MPC con Fireblocks",
+            "Custodia MPC en Fireblocks y Global Travel Rule (GTR)",
             "KYC/KYB, AML y trazabilidad auditable",
           ],
         },

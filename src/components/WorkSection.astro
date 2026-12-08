@@ -36,11 +36,12 @@ const isoDiagrams: Record<string, string> = {
     <line x1="148" y1="66" x2="168" y2="66" stroke="var(--accent)" stroke-width="1.4"/>
     <circle cx="158" cy="66" r="2.2" fill="var(--accent)"/>
 
-    <!-- Right: Global Liquidity (USDT) + MPC Custody -->
-    <rect x="168" y="30" width="58" height="72" rx="8" fill="var(--bg)" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.52"/>
-    <circle cx="197" cy="56" r="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
-    <text x="197" y="60" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">USDT</text>
-    <text x="197" y="88" text-anchor="middle" font-family="var(--font-mono)" font-size="7.2" font-weight="600" letter-spacing="0.03em" fill="currentColor" fill-opacity="0.65">MPC CUSTODY</text>
+    <!-- Right: Global Liquidity (USDT) + Fireblocks MPC & GTR -->
+    <rect x="166" y="28" width="62" height="76" rx="8" fill="var(--bg)" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.52"/>
+    <circle cx="197" cy="52" r="13" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
+    <text x="197" y="56" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--accent)">USDT</text>
+    <text x="197" y="79" text-anchor="middle" font-family="var(--font-mono)" font-size="7" font-weight="700" letter-spacing="0.03em" fill="currentColor" fill-opacity="0.82">FIREBLOCKS</text>
+    <text x="197" y="92" text-anchor="middle" font-family="var(--font-mono)" font-size="6.8" font-weight="600" letter-spacing="0.04em" fill="var(--accent)">MPC · GTR</text>
   `,
   mallfeed: `
     <!-- Web Browser Storefront (left) -->
@@ -144,7 +145,41 @@ const isoDiagrams: Record<string, string> = {
           </div>
 
           <h3 class="text-sm font-medium text-[var(--ink)] mb-2">{item.title}</h3>
-          <p class="text-sm text-[var(--muted)] leading-relaxed mb-6">{item.description}</p>
+          <p class="text-sm text-[var(--muted)] leading-relaxed mb-5">{item.description}</p>
+
+          {item.coreBadges && item.coreBadges.length > 0 && (
+            <div class="mb-5 rounded-xl border border-[var(--line)] bg-[var(--bg-2)]/60 p-3">
+              {item.coreLabel && (
+                <p class="font-code text-[10px] uppercase tracking-[0.14em] text-[var(--faint)] mb-2">
+                  {item.coreLabel}
+                </p>
+              )}
+              <div class="flex flex-wrap gap-2">
+                {item.coreBadges.map((badge) => (
+                  <a
+                    href={badge.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 min-h-[28px] rounded-lg border border-[var(--accent)]/35 bg-[var(--accent-soft)] px-2.5 py-1 font-code text-[11px] font-medium text-[var(--accent)] hover:border-[var(--accent)] transition-colors"
+                  >
+                    {badge.icon === "fireblocks" ? (
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2.5 4.5 6.8v10.4L12 21.5l7.5-4.3V6.8L12 2.5Z" />
+                        <path d="M12 12 4.5 6.8M12 12l7.5-5.2M12 12v9.5" />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18" />
+                      </svg>
+                    )}
+                    <span>{badge.label}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div class="mt-auto pt-4 border-t border-[var(--line)]">
             <div class="flex flex-wrap gap-1.5 mb-4">

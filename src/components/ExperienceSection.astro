@@ -81,9 +81,22 @@ const { experienceSection } = getSiteContent(locale);
             </ul>
 
             <div class="flex flex-wrap gap-1.5">
-              {job.stack.map((tech) => (
-                <span class="tag">{tech}</span>
-              ))}
+              {job.stack.map((tech) => {
+                const href = job.stackLinks?.[tech];
+                return href ? (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 rounded-md border border-[var(--accent)]/35 bg-[var(--accent-soft)] px-2.5 py-0.5 font-code text-[11px] font-medium text-[var(--accent)] hover:border-[var(--accent)] transition-colors"
+                  >
+                    <span>{tech}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <span class="tag">{tech}</span>
+                );
+              })}
             </div>
           </div>
         </li>
